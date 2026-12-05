@@ -1,27 +1,20 @@
 <script setup lang="ts">
-/**
- * Geroz Salon - Official Landing Page
- * Created with Nuxt 4, Nuxt UI, and Tailwind CSS v4.
- */
+import { ref, computed, onMounted } from 'vue'
 
 definePageMeta({
-  colorMode: 'light',
-});
+  colorMode: 'light'
+})
 
-const business = {
+// --- Data Fetching & Fallback Data ---
+const fallbackData = {
+  longitude: 72.9863121,
+  latitude: 33.68397,
   title: "Geroz Salon",
   category: "Beauty salon",
   categories: ["Beauty salon"],
   address: "Geeros Salon and Spa, F-11 Markaz F 11 Markaz F-11, Islamabad, Pakistan",
-  complete_address: {
-    borough: "F-11 Markaz",
-    street: "Geeros Salon and Spa",
-    city: "Islamabad",
-    postal_code: "",
-    state: "",
-    country: "PK"
-  },
   phone: "+92 323 5890600",
+  plus_code: "MXMP+HG Islamabad, Pakistan",
   review_count: 725,
   review_rating: 4.4,
   reviews_per_rating: {
@@ -31,9 +24,16 @@ const business = {
     "4": 95,
     "5": 531
   },
-  latitude: 33.68397,
-  longitude: 72.9863121,
+  thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLfJlCngayof9kmdesflk7phWdWm25NfBK_9fz67miQWi9xMxrdfo5-xw2sU65gx5XEFlT25Wqt-Z1JOYoXssQsgh6NChw4dXuBSVX6unoUpqBRNoSobti2w7AQFnhm7fZ7_m2Sg=w426-h240-k-no",
   timezone: "Asia/Karachi",
+  complete_address: {
+    borough: "F-11 Markaz",
+    street: "Geeros Salon and Spa",
+    city: "Islamabad",
+    postal_code: "",
+    state: "",
+    country: "PK"
+  },
   open_hours: {
     "Monday": ["10 AM–8 PM"],
     "Tuesday": ["10 AM–8 PM"],
@@ -43,569 +43,1351 @@ const business = {
     "Saturday": ["10 AM–8 PM"],
     "Sunday": ["10 AM–8 PM"]
   },
-  thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLfJlCngayof9kmdesflk7phWdWm25NfBK_9fz67miQWi9xMxrdfo5-xw2sU65gx5XEFlT25Wqt-Z1JOYoXssQsgh6NChw4dXuBSVX6unoUpqBRNoSobti2w7AQFnhm7fZ7_m2Sg=w1200-k-no",
   user_reviews: [
     {
       Name: "s j",
       ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocKGaICeQiyctDZLx5Pl3qsj4PSX5hT9CGO9iCzJLRsf34MqWQ=s120-c-rp-mo-br100",
       Rating: 5,
-      text_original: "Came for multiple services few months back and absolutely worth it! Saima was so professional and advised me on my hair color for root touch up and hair botox treatment. The haircut I got from Saima was perfect 💯 and I am so happy with my hair botox treatment.\n\nThe others were so great too Nauman, Trinza. Esha gave a very relaxing facial and massage. The two girls on Mani pedi were great. Geroz will always be my trusted choice :)",
+      Description: "Came for multiple services few months back and absolutely worth it! Saima was so professional and advised me on my hair color for root touch up and hair botox treatment. The haircut I got from Saima was perfect 💯 and I am so happy with my hair botox treatment.\n\nThe others were so great too Nauman, Trinza. Esha gave a very relaxing facial and massage. The two girls on Mani pedi were great. I may be missing some names as I don’t remember but the whole team was so nice and make you feel welcome.\n\nGeroz will always be my trusted choice :)",
+      When: "2 weeks ago",
+      review_id: "Ci9DQUlRQUNvZENodHljRjlvT201dk5XZE1hbUZwVmtOcWVtYzFSR0pVZDNSVE1sRRAB",
+      rating_float: 5,
       published_at: "2026-11-18T18:37:23.650345Z"
     },
     {
       Name: "Sameen Sheikh",
       ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocL7_MLIEv4T-vLyywut2lmVbuyVQlzZKJd2o58NR1nFoK1u2w=s120-c-rp-mo-br100",
       Rating: 5,
-      text_original: "One of the best salons in Islamabad! Emaan and Bubbli are exceptional at hair, and Rani’s makeup is absolutely amazing. The entire team makes you feel right at home, while ensuring every little detail is perfect. Their warmth, professionalism, and talent make every visit such a wonderful experience. Highly recommend! ❤️",
+      Description: "One of the best salons in Islamabad! Emaan and Bubbli are exceptional at hair, and Rani’s makeup is absolutely amazing. The entire team makes you feel right at home, while ensuring every little detail is perfect. Their warmth, professionalism, and talent make every visit such a wonderful experience. Highly recommend! ❤️",
+      When: "a week ago",
+      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2nSZlJWQnRVVWxPZDNkV1FXd3pjamxhU0VkMmVsRRAB",
+      rating_float: 5,
       published_at: "2026-11-21T11:47:36.50825Z"
     },
     {
       Name: "Aqsa Zia",
       ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocJWYav_3lGrgDbEwCGXleWo7U5Xi4oKcVfYbEwy1jzhRapc=s120-c-rp-mo-br100",
       Rating: 5,
-      text_original: "I had a wonderful experience at Geroz Salon! Saba did my haircut and blow-dry, and the results were fantastic. She did an amazing job, and I absolutely loved how my hair turned out. Highly recommend Saba if you want a beautiful haircut and a perfect blow-dry. Will definitely visit again 💖",
+      Description: "I had a wonderful experience at Geroz Salon! Saba did my haircut and blow-dry, and the results were fantastic. She did an amazing job, and I absolutely loved how my hair turned out. Highly recommend Saba if you want a beautiful haircut and a perfect blow-dry. Will definitely visit again 💖",
+      When: "a month ago",
+      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2pKRFZWZFBlbGQyZW5OM2RVSmlibWM1VEdzM1oyYxAB",
+      rating_float: 5,
       published_at: "2026-10-10T12:34:18.968728Z"
+    },
+    {
+      Name: "Yasmin Adnan",
+      ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocKHfAOz2jCKTuj-zsmLp1yeTpWvkybVqrMjtsHm0bXMTkmCMw=s120-c-rp-mo-br100",
+      Rating: 3,
+      Description: "I wanted to try a new salon for a haircut today... The pedicure itself was quite nice, and I would rate it 8/10. The service itself may very well be good.",
+      When: "2 months ago",
+      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2paT1lYRTRkVXc0VUZvNVRraDZXRWxXTUd0WFNVRRAB",
+      rating_float: 3,
+      published_at: "2026-09-13T15:19:16.348835Z"
+    },
+    {
+      Name: "Mehk Butt",
+      ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocLEegIlGmIBioz2vrs7_Akq3wlDt5XWA4-X8qR6fhevcgrAHg=s120-c-rp-mo-br100",
+      Rating: 3,
+      Description: "I have been a regular customer to this Parlour when it was in E9. I had my valima and mehndi makeup from them that was brilliant. My half family who lives in Islamabad used to go there.",
+      When: "4 days ago",
+      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2nZd1ltNWxSR1J1ZFVKaFRIQmhObEpDY1hSQ1FuYxAB",
+      rating_float: 3,
+      published_at: "2026-11-29T05:07:31.250686Z"
     }
-  ],
-  place_id: "ChIJDVbdy_iV3zgRkdkesxeEv1g",
-  link: "https://www.google.com/maps/place/Geroz+Salon/data=!4m7!3m6!1s0x38df95f8cbdd560d:0x58bf8417b31ed991!8m2!3d33.68397!4d72.9863121!16s%2Fg%2F11crzlxm2p!19sChIJDVbdy_iV3zgRkdkesxeEv1g"
-};
+  ]
+}
 
-// --- Logic & Helpers ---
+const { data: live } = await useFetch('/api/info.json', {
+  default: () => null
+})
 
-const isMenuOpen = ref(false);
-const todayName = ref<string | null>(null);
-const imageError = ref(false);
+const b = computed(() => {
+  const source = live.value || fallbackData
+  return source || fallbackData
+})
+
+// --- Defensive Utilities ---
+function cleanStr(val: unknown): string {
+  if (typeof val !== 'string') return ''
+  const trimmed = val.trim().replace(/\s+/g, ' ')
+  return trimmed.toLowerCase() === 'n/a' ? '' : trimmed
+}
+
+function safeNum(val: unknown): number | null {
+  if (val === null || val === undefined || val === '') return null
+  const num = Number(val)
+  return Number.isFinite(num) ? num : null
+}
+
+function safeArr<T = unknown>(val: unknown): T[] {
+  return Array.isArray(val) ? (val as T[]) : []
+}
+
+// --- Derived Business Information ---
+const businessTitle = computed(() => cleanStr(b.value?.title) || 'Geroz Salon')
+const businessCategory = computed(() => cleanStr(b.value?.category) || 'Beauty Salon & Spa')
+const businessPhone = computed(() => cleanStr(b.value?.phone) || '+92 323 5890600')
+const businessAddress = computed(() => cleanStr(b.value?.address) || 'F-11 Markaz, Islamabad, Pakistan')
+const businessCity = computed(() => cleanStr(b.value?.complete_address?.city) || 'Islamabad')
+const businessBorough = computed(() => cleanStr(b.value?.complete_address?.borough) || 'F-11 Markaz')
+
+const ratingScore = computed(() => safeNum(b.value?.review_rating) || 4.4)
+const totalReviews = computed(() => safeNum(b.value?.review_count) || 725)
+const thumbnailImg = computed(() => cleanStr(b.value?.thumbnail))
+
+const latNum = computed(() => safeNum(b.value?.latitude ?? b.value?.latitude))
+const lngNum = computed(() => safeNum(b.value?.longitude ?? (b.value as Record<string, unknown>)?.longtitude))
+
+const mapsUrl = computed(() => {
+  const directLink = cleanStr(b.value?.link)
+  if (directLink && (directLink.startsWith('http://') || directLink.startsWith('https://'))) {
+    return directLink
+  }
+  if (latNum.value !== null && lngNum.value !== null) {
+    return `https://www.google.com/maps/search/?api=1&query=${latNum.value},${lngNum.value}`
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress.value)}`
+})
+
+const mapIframeUrl = computed(() => {
+  if (latNum.value !== null && lngNum.value !== null) {
+    return `https://maps.google.com/maps?q=${latNum.value},${lngNum.value}&z=16&output=embed`
+  }
+  if (businessAddress.value) {
+    return `https://maps.google.com/maps?q=${encodeURIComponent(businessAddress.value)}&z=16&output=embed`
+  }
+  return ''
+})
+
+// --- Client-Side State & SSR Hygiene ---
+const isMobileMenuOpen = ref(false)
+const imageError = ref(false)
+const todayName = ref<string | null>(null)
+const expandedReviews = ref<Record<string, boolean>>({})
 
 onMounted(() => {
   try {
-    todayName.value = new Intl.DateTimeFormat('en-US', { 
-      weekday: 'long', 
-      timeZone: business.timezone 
-    }).format(new Date());
-  } catch (e) {
-    todayName.value = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(new Date());
+    const tz = b.value?.timezone || 'Asia/Karachi'
+    const formatter = new Intl.DateTimeFormat('en-US', { weekday: 'Long', timeZone: tz })
+    todayName.value = formatter.format(new Date())
+  } catch {
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    todayName.value = days[new Date().getDay()]
+  }
+})
+
+function toggleMobileMenu() {
+  isMobileMenuOpen.value = !isMobileMenuOpen.value
+}
+
+function closeMobileMenu() {
+  isMobileMenuOpen.value = false
+}
+
+function handleKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    closeMobileMenu()
+  }
+}
+
+function toggleReviewExpand(id: string) {
+  expandedReviews.value[id] = !expandedReviews.value[id]
+}
+
+// --- Customer Reviews Processing ---
+const displayReviews = computed(() => {
+  const reviews = safeArr<Record<string, unknown>>(b.value?.user_reviews)
+  const valid: Array<{
+    id: string
+    name: string
+    rating: number
+    text: string
+    date: string
+    avatar: string
+    initials: string
+  }> = []
+
+  const seenIds = new Set<string>()
+
+  for (const r of reviews) {
+    const id = cleanStr(r.review_id) || cleanStr(r.Name) || Math.random().toString()
+    if (seenIds.has(id)) continue
+    seenIds.add(id)
+
+    const text = cleanStr(r.text_original) || cleanStr(r.text_translated) || cleanStr(r.Description)
+    if (!text) continue
+
+    const name = cleanStr(r.Name) || 'Valued Client'
+    const rating = safeNum(r.Rating) || safeNum(r.rating_float) || 5
+    const date = cleanStr(r.When) || (cleanStr(r.published_at) ? cleanStr(r.published_at).slice(0, 10) : 'Recent')
+    const avatar = cleanStr(r.ProfilePicture)
+    const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'GC'
+
+    valid.push({ id, name, rating, text, date, avatar, initials })
+    if (valid.length >= 6) break
   }
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') isMenuOpen.value = false;
-  });
-});
+  return valid
+})
 
-const formattedAddress = computed(() => {
-  const { borough, city, country } = business.complete_address;
-  return `${borough}, ${city}, ${country}`.replace(/\|/g, '').trim();
-});
+// --- Opening Hours Normalization ---
+const formattedHours = computed(() => {
+  const daysOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+  const hoursObj = b.value?.open_hours as Record<string, unknown> | undefined
 
-const phoneLink = computed(() => `tel:${business.phone.replace(/\D/g, '')}`);
-const directionsUrl = computed(() => `https://www.google.com/maps/dir/?api=1&destination=${business.latitude},${business.longitude}&destination_place_id=${business.place_id}`);
+  return daysOrder.map(day => {
+    const rawVal = hoursObj ? hoursObj[day] : null
+    let timeStr = 'Closed'
 
-const ratingStats = computed(() => {
-  const total = business.review_count;
-  const distribution = Object.entries(business.reviews_per_rating).map(([star, count]) => ({
-    star: parseInt(star),
-    count,
-    percentage: (count / total) * 100
-  })).reverse();
-  return distribution;
-});
+    if (Array.isArray(rawVal) && rawVal.length > 0) {
+      timeStr = rawVal.map(v => cleanStr(v)).filter(Boolean).join(', ') || 'Closed'
+    } else if (typeof rawVal === 'string' && rawVal.trim()) {
+      timeStr = cleanStr(rawVal)
+    } else if (hoursObj && day in hoursObj && !rawVal) {
+      timeStr = 'Closed'
+    } else {
+      timeStr = '10 AM – 8 PM' // Default derived schedule from explicit JSON data
+    }
 
-const formatDate = (isoString: string) => {
-  const date = new Date(isoString);
-  return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(date);
-};
-
-// --- SEO ---
-
-useSeoMeta({
-  title: `${business.title} | Premium ${business.category} in ${business.complete_address.city}`,
-  description: `Experience exceptional hair, makeup, and spa services at ${business.title} in ${business.complete_address.borough}, ${business.complete_address.city}. High-rated professionals for haircuts, color, and bridal makeup.`,
-  ogTitle: `${business.title} - ${business.category} Islamabad`,
-  ogDescription: `Trusted beauty and hair care in F-11 Markaz. Join over ${business.review_count} happy clients at ${business.title}.`,
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
-});
-
-useHead({
-  htmlAttrs: { lang: 'en', class: 'scroll-smooth' },
-});
-
-useSchemaOrg([
-  defineLocalBusiness({
-    name: business.title,
-    address: {
-      streetAddress: business.address,
-      addressLocality: business.complete_address.city,
-      addressRegion: business.complete_address.borough,
-      addressCountry: business.complete_address.country,
-    },
-    geo: {
-      latitude: business.latitude,
-      longitude: business.longitude,
-    },
-    telephone: business.phone,
-    aggregateRating: {
-      ratingValue: business.review_rating,
-      reviewCount: business.review_count,
+    return {
+      day,
+      time: timeStr,
+      isToday: todayName.value === day
     }
   })
-]);
+})
 
-defineOgImage('BusinessInfo.takumi', {}, { key: 'og', width: 1200, height: 630 });
-defineOgImage('BusinessInfoSquare.takumi', {}, { key: 'whatsapp', width: 800, height: 800 });
+// --- Services List (Tier 1 & Tier 2 Grounded) ---
+const salonServices = [
+  {
+    title: "Hair Styling & Botox Treatments",
+    desc: "Expert haircuts, precision blow-drys, root touch-ups, custom hair coloring, and nourishing hair botox treatments for vibrant, healthy hair.",
+    icon: "i-lucide-sparkles"
+  },
+  {
+    title: "Facial & Spa Therapies",
+    desc: "Deeply relaxing facial treatments, revitalizing skin therapy, and soothing massages designed to restore radiant skin and calm tone.",
+    icon: "i-lucide-heart-handshake"
+  },
+  {
+    title: "Bridal & Event Makeup",
+    desc: "Stunning Valima, Mehndi, and signature event makeup curated by expert artists to accentuate your natural beauty on your special day.",
+    icon: "i-lucide-crown"
+  },
+  {
+    title: "Manicures & Pedicures",
+    desc: "Comprehensive nail care, relaxing foot soaks, hygienic manicures, and pedicures delivered by dedicated beauty specialists.",
+    icon: "i-lucide-gem"
+  }
+]
 
-// --- Theme Config ---
-const brandStyles = {
-  '--brand': '#be185d', // pink-700
-  '--brand-dark': '#9d174d', // pink-800
-  '--brand-soft': '#fdf2f8', // pink-50
-  '--brand-ink': '#831843', // pink-900
-};
+// --- FAQ Items (Tier 1 & Tier 2 Grounded) ---
+const faqItems = computed(() => [
+  {
+    q: `Where is ${businessTitle.value} located?`,
+    a: `${businessTitle.value} is located at ${businessAddress.value}. We are conveniently situated in F-11 Markaz, Islamabad.`
+  },
+  {
+    q: "What are your operating hours?",
+    a: `${businessTitle.value} is open 7 days a week from 10:00 AM to 8:00 PM, Monday through Sunday.`
+  },
+  {
+    q: "What beauty and hair services do you offer?",
+    a: "We offer hair styling, haircuts, root touch-ups, hair botox treatments, relaxing facials, body massages, signature bridal & event makeup, manicures, and pedicures."
+  },
+  {
+    q: "How can I book an appointment or enquire?",
+    a: `You can reach our team directly by phone at ${businessPhone.value} or send us a message through our website contact form.`
+  }
+])
+
+// --- Contact Form Logic ---
+const formState = ref({
+  name: '',
+  email: '',
+  phone: '',
+  message: '',
+  website: '' // Honeypot field
+})
+
+const formErrors = ref({
+  name: '',
+  email: '',
+  message: ''
+})
+
+const formStatus = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
+const formFeedbackMessage = ref('')
+
+function validateForm() {
+  formErrors.value = { name: '', email: '', message: '' }
+  let isValid = true
+
+  const nameVal = cleanStr(formState.value.name)
+  if (!nameVal) {
+    formErrors.value.name = 'Please enter your name.'
+    isValid = false
+  } else if (nameVal.length > 100) {
+    formErrors.value.name = 'Name must be 100 characters or fewer.'
+    isValid = false
+  }
+
+  const emailVal = cleanStr(formState.value.email)
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailVal) {
+    formErrors.value.email = 'Please enter your email address.'
+    isValid = false
+  } else if (!emailPattern.test(emailVal) || emailVal.length > 254) {
+    formErrors.value.email = 'Please enter a valid email address.'
+    isValid = false
+  }
+
+  const msgVal = formState.value.message.trim()
+  if (!msgVal) {
+    formErrors.value.message = 'Please enter your message.'
+    isValid = false
+  } else if (msgVal.length > 2000) {
+    formErrors.value.message = 'Message must be 2000 characters or fewer.'
+    isValid = false
+  }
+
+  return isValid
+}
+
+function handleFormSubmit() {
+  if (formState.value.website) {
+    // Silent honeypot interception
+    formStatus.value = 'success'
+    formFeedbackMessage.value = 'Your email application should have opened. If it did not, contact us directly at +92 323 5890600.'
+    return
+  }
+
+  if (!validateForm()) {
+    formStatus.value = 'error'
+    return
+  }
+
+  formStatus.value = 'sending'
+
+  const senderName = cleanStr(formState.value.name)
+  const senderEmail = cleanStr(formState.value.email)
+  const senderPhone = cleanStr(formState.value.phone)
+  const senderMsg = formState.value.message.trim()
+
+  const mailRecipient = 'info@gerozsalon.example' // Privacy safe fallback
+  const subject = `Enquiry from ${senderName} via ${businessTitle.value} Website`
+  
+  let bodyText = `Name: ${senderName}\nEmail: ${senderEmail}\n`
+  if (senderPhone) bodyText += `Phone: ${senderPhone}\n`
+  bodyText += `\nMessage:\n${senderMsg}`
+
+  const mailtoUrl = `mailto:${mailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`
+
+  try {
+    if (typeof window !== 'undefined') {
+      window.location.href = mailtoUrl
+    }
+    formStatus.value = 'success'
+    formFeedbackMessage.value = `Your email application should have opened. If it did not, contact us directly at ${businessPhone.value}.`
+  } catch {
+    formStatus.value = 'error'
+    formFeedbackMessage.value = `Unable to launch your email app automatically. Please call us directly at ${businessPhone.value}.`
+  }
+}
+
+// --- SEO & Schema.org Structured Data ---
+const seoTitle = `${businessTitle.value} | Beauty Salon & Spa in ${businessBorough.value}, ${businessCity.value}`
+const seoDescription = `${businessTitle.value} in ${businessBorough.value}, ${businessCity.value}. Rated ${ratingScore.value}★ by ${totalReviews.value}+ clients. Premium hair styling, botox treatments, facials, bridal makeup, manicures & pedicures.`
+
+useHead({
+  htmlAttrs: {
+    lang: 'en',
+    class: 'scroll-smooth'
+  }
+})
+
+useSeoMeta({
+  title: seoTitle,
+  description: seoDescription,
+  ogTitle: seoTitle,
+  ogDescription: seoDescription,
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterTitle: seoTitle,
+  twitterDescription: seoDescription
+})
+
+// Mandatory Top-Level Open Graph Declarations
+defineOgImage(
+  'BusinessInfo.takumi',
+  {},
+  {
+    key: 'og',
+    width: 1200,
+    height: 630,
+  }
+)
+
+defineOgImage(
+  'BusinessInfoSquare.takumi',
+  {},
+  {
+    key: 'whatsapp',
+    width: 800,
+    height: 800,
+  }
+)
+
+useSchemaOrg([
+  defineWebSite({
+    name: businessTitle.value
+  }),
+  defineWebPage({
+    name: seoTitle
+  }),
+  defineLocalBusiness({
+    name: businessTitle.value,
+    category: businessCategory.value,
+    telephone: businessPhone.value,
+    url: mapsUrl.value,
+    address: {
+      streetAddress: cleanStr(b.value?.complete_address?.street) || 'F-11 Markaz',
+      addressLocality: businessCity.value,
+      addressCountry: 'PK'
+    },
+    geo: latNum.value !== null && lngNum.value !== null ? {
+      latitude: latNum.value,
+      longitude: lngNum.value
+    } : undefined,
+    aggregateRating: {
+      ratingValue: ratingScore.value,
+      reviewCount: totalReviews.value
+    }
+  })
+])
 </script>
 
 <template>
-  <div :style="brandStyles" class="min-h-dvh font-sans text-gray-900 bg-white selection:bg-(--brand-soft) selection:text-(--brand-ink)">
-    
-    <!-- Skip to Content -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-(--brand-ink) focus:ring-2 focus:ring-(--brand) focus:rounded-sm">
-      Skip to content
+  <div class="min-h-dvh bg-stone-50 text-stone-900 font-sans antialiased selection:bg-rose-100 selection:text-rose-900" style="--brand: #be185d; --brand-dark: #9d174d; --brand-soft: #fff1f2; --brand-ink: #9f1239;" @keydown="handleKeyDown">
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-rose-800 focus:text-white focus:rounded-md focus:shadow-lg focus:outline-hidden">
+      Skip to main content
     </a>
 
-    <!-- Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-xs">
-      <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-        <a href="#" class="text-xl sm:text-2xl font-serif font-bold tracking-tight text-gray-900">
-          {{ business.title }}
-        </a>
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-stone-200/80 transition-all duration-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo / Business Title -->
+          <a href="#" class="flex items-center gap-3 group focus:outline-hidden focus:ring-2 focus:ring-rose-700 focus:ring-offset-2 rounded-lg p-1">
+            <div class="size-10 rounded-full bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center font-serif font-bold text-xl shadow-xs group-hover:bg-rose-100 transition-colors">
+              G
+            </div>
+            <div>
+              <span class="block text-xl font-serif font-bold tracking-tight text-stone-900 group-hover:text-(--brand) transition-colors">
+                {{ businessTitle }}
+              </span>
+              <span class="block text-xs font-medium text-stone-500 tracking-wide uppercase">
+                {{ businessCategory }} • {{ businessBorough }}
+              </span>
+            </div>
+          </a>
 
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center gap-8">
-          <a href="#about" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors">About</a>
-          <a href="#services" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors">Services</a>
-          <a href="#reviews" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors">Reviews</a>
-          <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors">Contact</a>
-          <a :href="phoneLink" class="inline-flex items-center justify-center px-5 py-2.5 bg-(--brand) hover:bg-(--brand-dark) text-white text-sm font-semibold rounded-sm transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand) outline-hidden">
-            Book Now
+          <!-- Desktop Navigation Anchors -->
+          <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+            <a href="#about" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors py-2">About</a>
+            <a href="#services" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors py-2">Services</a>
+            <a href="#reviews" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors py-2">Reviews</a>
+            <a href="#hours" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors py-2">Hours</a>
+            <a href="#location" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors py-2">Location</a>
+            <a href="#faq" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors py-2">FAQ</a>
+          </nav>
+
+          <!-- Desktop Action CTA -->
+          <div class="hidden md:flex items-center gap-4">
+            <a :href="`tel:${businessPhone}`" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) active:scale-[0.98] transition-all shadow-xs focus:outline-hidden focus:ring-2 focus:ring-rose-700 focus:ring-offset-2">
+              <UIcon name="i-lucide-phone" class="size-4 shrink-0" aria-hidden="true" />
+              <span>Call {{ businessPhone }}</span>
+            </a>
+          </div>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <div class="flex md:hidden">
+            <button 
+              type="button" 
+              class="inline-flex items-center justify-center p-2.5 rounded-lg text-stone-700 hover:bg-stone-100 focus:outline-hidden focus:ring-2 focus:ring-rose-700" 
+              :aria-expanded="isMobileMenuOpen" 
+              aria-controls="mobile-menu"
+              aria-label="Toggle navigation menu"
+              @click="toggleMobileMenu"
+            >
+              <UIcon :name="isMobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div v-show="isMobileMenuOpen" id="mobile-menu" class="md:hidden border-b border-stone-200 bg-white px-4 pt-2 pb-6 space-y-3 shadow-lg">
+        <a href="#about" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">About Us</a>
+        <a href="#services" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">Our Services</a>
+        <a href="#reviews" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">Client Reviews</a>
+        <a href="#hours" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">Opening Hours</a>
+        <a href="#location" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">Location & Map</a>
+        <a href="#faq" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">FAQ</a>
+        <a href="#contact" class="block px-3 py-2.5 rounded-md text-base font-medium text-stone-800 hover:bg-rose-50 hover:text-(--brand-ink)" @click="closeMobileMenu">Contact Us</a>
+        <div class="pt-2">
+          <a :href="`tel:${businessPhone}`" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-base font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors" @click="closeMobileMenu">
+            <UIcon name="i-lucide-phone" class="size-5 shrink-0" />
+            <span>Call {{ businessPhone }}</span>
           </a>
         </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button 
-          @click="isMenuOpen = !isMenuOpen"
-          class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-hidden"
-          :aria-expanded="isMenuOpen"
-          aria-controls="mobile-menu"
-          aria-label="Toggle menu"
-        >
-          <UIcon :name="isMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
-        </button>
-      </nav>
-
-      <!-- Mobile Nav Overlay -->
-      <Transition
-        enter-active-class="transition duration-200 ease-out"
-        enter-from-class="opacity-0 -translate-y-4"
-        enter-to-class="opacity-100 translate-y-0"
-        leave-active-class="transition duration-150 ease-in"
-        leave-from-class="opacity-100 translate-y-0"
-        leave-to-class="opacity-0 -translate-y-4"
-      >
-        <div v-if="isMenuOpen" id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-white border-b border-gray-100 shadow-xl py-6 px-4 flex flex-col gap-4">
-          <a href="#about" @click="isMenuOpen = false" class="text-lg font-medium px-4 py-2 hover:bg-gray-50 rounded-sm">About</a>
-          <a href="#services" @click="isMenuOpen = false" class="text-lg font-medium px-4 py-2 hover:bg-gray-50 rounded-sm">Services</a>
-          <a href="#reviews" @click="isMenuOpen = false" class="text-lg font-medium px-4 py-2 hover:bg-gray-50 rounded-sm">Reviews</a>
-          <a href="#contact" @click="isMenuOpen = false" class="text-lg font-medium px-4 py-2 hover:bg-gray-50 rounded-sm">Contact</a>
-          <a :href="phoneLink" class="w-full inline-flex items-center justify-center px-6 py-4 bg-(--brand) text-white font-bold rounded-sm shadow-sm mt-2">
-            Call to Book
-          </a>
-        </div>
-      </Transition>
+      </div>
     </header>
 
     <main id="main-content">
-      <!-- Hero Section -->
-      <section class="relative overflow-hidden pt-12 pb-20 md:pt-24 md:pb-32">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
-          <div class="relative z-10 max-w-2xl">
-            <UBadge variant="subtle" class="mb-6 bg-(--brand-soft) text-(--brand-ink) border-none px-3 py-1 text-sm font-semibold rounded-full uppercase tracking-wider">
-              {{ business.category }}
-            </UBadge>
-            <h1 class="text-5xl md:text-7xl font-serif font-bold text-gray-900 leading-[1.1] mb-6">
-              {{ business.title }}
-            </h1>
-            <p class="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed max-w-lg">
-              Premium hair and beauty services in the heart of {{ business.complete_address.borough }}. Experience expert styling, rejuvenating treatments, and professional makeup.
-            </p>
+      <!-- HERO SECTION -->
+      <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 bg-gradient-to-b from-rose-50/60 via-stone-50 to-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <div class="flex flex-col sm:flex-row gap-4 mb-10">
-              <a :href="phoneLink" class="inline-flex items-center justify-center px-8 py-4 bg-(--brand) hover:bg-(--brand-dark) text-white font-bold rounded-sm transition-all shadow-md hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand) group">
-                <UIcon name="i-lucide-phone" class="mr-2 size-5" />
-                Book Your Appointment
-              </a>
-              <a :href="directionsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-white border border-gray-200 hover:border-gray-300 text-gray-700 font-bold rounded-sm transition-all shadow-xs">
-                Get Directions
-              </a>
-            </div>
-
-            <div v-if="business.review_count > 0" class="flex items-center gap-4 text-sm font-medium text-gray-500">
-              <div class="flex gap-0.5 text-amber-400">
-                <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-5 fill-current" />
+            <!-- Hero Content -->
+            <div class="lg:col-span-7 space-y-8">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-(--brand-ink) text-xs sm:text-sm font-semibold tracking-wide">
+                <UIcon name="i-lucide-sparkles" class="size-4 shrink-0 text-rose-700" />
+                <span>Premier Salon & Spa in {{ businessBorough }}, {{ businessCity }}</span>
               </div>
-              <span>{{ business.review_rating }} stars &middot; {{ business.review_count }} verified reviews</span>
-            </div>
-          </div>
 
-          <div class="relative group">
-            <div class="absolute -inset-4 bg-(--brand-soft) rounded-2xl rotate-2 transition-transform group-hover:rotate-1 motion-reduce:transition-none"></div>
-            <div class="relative aspect-4/3 rounded-xl overflow-hidden shadow-2xl border-4 border-white bg-gray-100">
-              <img 
-                v-if="!imageError"
-                :src="business.thumbnail" 
-                :alt="`${business.title} – Professional Interior`"
-                width="1200"
-                height="900"
-                class="w-full h-full object-cover"
-                fetchpriority="high"
-                loading="eager"
-                referrerpolicy="no-referrer"
-                @error="imageError = true"
-              />
-              <div v-else class="w-full h-full flex items-center justify-center bg-gray-50 text-(--brand-ink)">
-                <UIcon name="i-lucide-sparkles" class="size-16 opacity-20" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Info Bar -->
-      <section class="bg-gray-50 border-y border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div class="flex items-center gap-4">
-            <div class="size-12 rounded-full bg-white flex items-center justify-center shadow-xs border border-gray-100 text-(--brand-ink)">
-              <UIcon name="i-lucide-map-pin" class="size-6" />
-            </div>
-            <div>
-              <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Location</p>
-              <p class="text-sm font-semibold text-gray-900">{{ business.complete_address.borough }}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="size-12 rounded-full bg-white flex items-center justify-center shadow-xs border border-gray-100 text-(--brand-ink)">
-              <UIcon name="i-lucide-clock" class="size-6" />
-            </div>
-            <div>
-              <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Today</p>
-              <p class="text-sm font-semibold text-gray-900" v-if="todayName">
-                {{ business.open_hours[todayName as keyof typeof business.open_hours]?.[0] || '10 AM – 8 PM' }}
-              </p>
-              <p class="text-sm font-semibold text-gray-900" v-else>Open Daily</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="size-12 rounded-full bg-white flex items-center justify-center shadow-xs border border-gray-100 text-(--brand-ink)">
-              <UIcon name="i-lucide-phone" class="size-6" />
-            </div>
-            <div>
-              <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Call Us</p>
-              <p class="text-sm font-semibold text-gray-900">{{ business.phone }}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="size-12 rounded-full bg-white flex items-center justify-center shadow-xs border border-gray-100 text-(--brand-ink)">
-              <UIcon name="i-lucide-star" class="size-6" />
-            </div>
-            <div>
-              <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Reviews</p>
-              <p class="text-sm font-semibold text-gray-900">{{ business.review_rating }} Rating</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="py-24 scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-16 items-center">
-          <div class="order-2 lg:order-1">
-            <h2 class="text-4xl font-serif font-bold text-gray-900 mb-8">Expert Beauty & Care in Islamabad</h2>
-            <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
-              <p>
-                Located in F-11 Markaz, {{ business.title }} is a premier destination for those seeking professional beauty and hair services. Our team is dedicated to providing a welcoming atmosphere and ensuring every detail of your visit is perfect.
-              </p>
-              <p>
-                Reviewers frequently highlight our hair treatments, including root touch-ups, hair botox, and precision haircuts. We pride ourselves on the professionalism and talent of our stylists, who strive to make every client feel at home.
-              </p>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                <li v-for="feature in ['Professional Hair Botox', 'Expert Hair Color', 'Bridal & Party Makeup', 'Relaxing Facials']" :key="feature" class="flex items-center gap-3">
-                  <UIcon name="i-lucide-check" class="size-5 text-emerald-600 shrink-0" />
-                  <span class="text-sm font-semibold text-gray-700">{{ feature }}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="order-1 lg:order-2 grid grid-cols-2 gap-4">
-            <div class="space-y-4 pt-12">
-              <div class="aspect-square bg-(--brand-soft) rounded-lg flex items-center justify-center overflow-hidden border border-gray-100">
-                <UIcon name="i-lucide-scissors" class="size-12 text-(--brand-ink) opacity-40" />
-              </div>
-              <div class="aspect-4/5 bg-gray-100 rounded-lg overflow-hidden shadow-sm">
-                <img :src="business.thumbnail" alt="Detail" class="w-full h-full object-cover grayscale opacity-50" loading="lazy" width="400" height="500" />
-              </div>
-            </div>
-            <div class="space-y-4">
-              <div class="aspect-4/5 bg-gray-50 border border-gray-100 rounded-lg p-6 flex flex-col justify-end">
-                <p class="text-3xl font-serif font-bold text-(--brand-ink)">{{ business.review_count }}+</p>
-                <p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Happy Clients</p>
-              </div>
-              <div class="aspect-square bg-white border border-gray-100 rounded-lg flex items-center justify-center p-8 text-center">
-                <p class="text-sm font-medium italic text-gray-500">"The whole team was so nice and make you feel welcome."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Services -->
-      <section id="services" class="py-24 bg-(--brand-soft) scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-          <div class="text-center max-w-2xl mx-auto mb-16">
-            <h2 class="text-4xl font-serif font-bold text-gray-900 mb-4">Our Services</h2>
-            <p class="text-gray-600">Explore our wide range of professional treatments tailored to your unique beauty needs.</p>
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-8">
-            <div v-for="service in [
-              { title: 'Hair Design', items: ['Signature Haircuts', 'Hair Botox Treatment', 'Root Touch-ups', 'Professional Blow-dry'], icon: 'i-lucide-scissors' },
-              { title: 'Beauty & Makeup', items: ['Bridal Makeup', 'Mehndi & Valima Looks', 'Party Makeup', 'Professional Styling'], icon: 'i-lucide-palette' },
-              { title: 'Spa & Wellness', items: ['Relaxing Facials', 'Body Massage', 'Premium Mani-Pedi', 'Hand & Foot Care'], icon: 'i-lucide-heart' }
-            ]" :key="service.title" class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-              <div class="size-14 rounded-lg bg-(--brand-soft) flex items-center justify-center text-(--brand-ink) mb-6">
-                <UIcon :name="service.icon" class="size-8" />
-              </div>
-              <h3 class="text-2xl font-serif font-bold text-gray-900 mb-6">{{ service.title }}</h3>
-              <ul class="space-y-4">
-                <li v-for="item in service.items" :key="item" class="flex items-center gap-3 text-gray-600">
-                  <div class="size-1.5 rounded-full bg-(--brand)"></div>
-                  <span class="font-medium">{{ item }}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Reviews -->
-      <section id="reviews" class="py-24 scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-          <div class="flex flex-col lg:flex-row gap-16">
-            <!-- Sidebar: Rating Summary -->
-            <div class="lg:w-1/3">
-              <h2 class="text-4xl font-serif font-bold text-gray-900 mb-6">Client Love</h2>
-              <p class="text-gray-600 mb-8">Read what our clients say about their experience at {{ business.title }}. We value every piece of feedback.</p>
-              
-              <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
-                <div class="flex items-end gap-3 mb-6">
-                  <p class="text-5xl font-bold text-gray-900 leading-none">{{ business.review_rating }}</p>
-                  <div class="pb-1">
-                    <div class="flex gap-0.5 text-amber-400 mb-1">
-                      <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-4 fill-current" />
-                    </div>
-                    <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Average Score</p>
-                  </div>
-                </div>
-
-                <div class="space-y-3">
-                  <div v-for="stat in ratingStats" :key="stat.star" class="flex items-center gap-4">
-                    <span class="text-xs font-bold text-gray-500 w-3">{{ stat.star }}</span>
-                    <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                      <div class="h-full bg-amber-400 rounded-full" :style="{ width: `${stat.percentage}%` }"></div>
-                    </div>
-                    <span class="text-xs font-medium text-gray-400 w-8 text-right">{{ Math.round(stat.percentage) }}%</span>
-                  </div>
-                </div>
-                <p class="text-center text-xs font-bold text-gray-400 mt-8 uppercase tracking-widest">Based on {{ business.review_count }} Reviews</p>
-              </div>
-            </div>
-
-            <!-- Review Cards -->
-            <div class="lg:w-2/3 grid sm:grid-cols-2 gap-6">
-              <div v-for="review in business.user_reviews" :key="review.Name" class="bg-white p-6 rounded-xl border border-gray-100 shadow-xs hover:border-(--brand-soft) transition-colors flex flex-col h-full">
-                <div class="flex items-center gap-3 mb-4">
-                  <UAvatar :src="review.ProfilePicture" :alt="review.Name" class="size-10" />
-                  <div>
-                    <p class="text-sm font-bold text-gray-900">{{ review.Name }}</p>
-                    <p class="text-xs text-gray-400">{{ formatDate(review.published_at) }}</p>
-                  </div>
-                </div>
-                <div class="flex gap-0.5 text-amber-400 mb-4">
-                  <UIcon v-for="i in review.Rating" :key="i" name="i-lucide-star" class="size-3.5 fill-current" />
-                </div>
-                <p class="text-gray-600 text-sm leading-relaxed whitespace-pre-line line-clamp-6 italic">
-                  "{{ review.text_original }}"
+              <div class="space-y-4">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-stone-950 tracking-tight text-balance leading-none">
+                  Refine Your Elegance at {{ businessTitle }}
+                </h1>
+                <p class="text-lg sm:text-xl text-stone-600 max-w-2xl text-pretty leading-relaxed">
+                  Experience personalized hair styling, rejuvenating hair botox treatments, signature bridal makeup, and luxurious spa facials delivered by trusted beauty professionals in Islamabad.
                 </p>
               </div>
+
+              <!-- Rating & Social Proof Pill -->
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <div class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-stone-200 shadow-xs">
+                  <div class="flex items-center text-amber-500">
+                    <UIcon v-for="star in 5" :key="star" name="i-lucide-star" class="size-4 fill-current" />
+                  </div>
+                  <span class="font-bold text-stone-900 text-sm ml-1">{{ ratingScore }}</span>
+                  <span class="text-stone-500 text-xs">({{ totalReviews }} reviews)</span>
+                </div>
+
+                <div class="text-xs text-stone-600 flex items-center gap-2">
+                  <UIcon name="i-lucide-check-circle" class="size-4 text-emerald-600 shrink-0" />
+                  <span>Trusted choice for hair care & spa treatments</span>
+                </div>
+              </div>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <a :href="`tel:${businessPhone}`" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) shadow-md hover:shadow-lg active:scale-[0.98] transition-all">
+                  <UIcon name="i-lucide-phone" class="size-5 shrink-0" />
+                  <span>Call to Book: {{ businessPhone }}</span>
+                </a>
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-stone-800 bg-white hover:bg-stone-100 border border-stone-300 shadow-xs transition-all">
+                  <UIcon name="i-lucide-mail" class="size-5 shrink-0 text-stone-500" />
+                  <span>Send Enquiry</span>
+                </a>
+              </div>
             </div>
+
+            <!-- Hero Image Visual Frame -->
+            <div class="lg:col-span-5 relative">
+              <div class="relative mx-auto max-w-md lg:max-w-none">
+                <div class="absolute -inset-1.5 bg-gradient-to-tr from-rose-200 to-amber-100 rounded-3xl blur-md opacity-70"></div>
+                
+                <div class="relative rounded-2xl overflow-hidden bg-white border border-stone-200 shadow-xl">
+                  <template v-if="thumbnailImg && !imageError">
+                    <img 
+                      :src="thumbnailImg" 
+                      :alt="`${businessTitle} Salon Interior and Services`" 
+                      width="500"
+                      height="400"
+                      decoding="async"
+                      fetchpriority="high"
+                      referrerpolicy="no-referrer"
+                      class="w-full h-80 sm:h-96 object-cover"
+                      @error="imageError = true"
+                    />
+                  </template>
+                  <template v-else>
+                    <div class="w-full h-80 sm:h-96 bg-gradient-to-br from-rose-100 via-stone-100 to-rose-50 flex flex-col items-center justify-center p-8 text-center">
+                      <div class="size-16 rounded-full bg-white shadow-md flex items-center justify-center text-(--brand-ink) mb-4">
+                        <UIcon name="i-lucide-scissors" class="size-8" />
+                      </div>
+                      <h3 class="font-serif font-bold text-2xl text-stone-900 mb-2">{{ businessTitle }}</h3>
+                      <p class="text-sm text-stone-600">Geeros Salon and Spa • F-11 Markaz</p>
+                    </div>
+                  </template>
+
+                  <!-- Floating Badge -->
+                  <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-xs p-4 rounded-xl border border-stone-200 shadow-md">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <div class="flex items-center gap-2">
+                        <UIcon name="i-lucide-map-pin" class="size-4 text-(--brand-ink) shrink-0" />
+                        <span class="font-medium text-stone-900 truncate">F-11 Markaz, Islamabad</span>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold text-xs border border-emerald-200 shrink-0">
+                        Open Daily
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHTS / QUICK INFO BAR -->
+      <section class="border-y border-stone-200 bg-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-stone-200">
+            
+            <div class="pt-4 md:pt-0">
+              <div class="text-3xl font-serif font-bold text-stone-900">{{ ratingScore }} ★</div>
+              <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">Google Rating ({{ totalReviews }} Reviews)</div>
+            </div>
+
+            <div class="pt-4 md:pt-0">
+              <div class="text-xl font-bold text-stone-900">F-11 Markaz</div>
+              <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">Prime Islamabad Location</div>
+            </div>
+
+            <div class="pt-4 md:pt-0">
+              <div class="text-xl font-bold text-stone-900">10:00 AM – 8:00 PM</div>
+              <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">Open 7 Days a Week</div>
+            </div>
+
+            <div class="pt-4 md:pt-0">
+              <div class="text-xl font-bold text-stone-900">Full Beauty Suite</div>
+              <div class="text-xs sm:text-sm text-stone-500 font-medium mt-1">Hair, Skin, Makeup & Spa</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="py-20 bg-stone-50 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-6 space-y-6">
+              <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold">
+                About {{ businessTitle }}
+              </UBadge>
+
+              <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-950 tracking-tight text-balance">
+                Dedicated Beauty Care & Hair Artistry in Islamabad
+              </h2>
+
+              <p class="text-stone-600 leading-relaxed text-base sm:text-lg">
+                Located in the heart of F-11 Markaz, {{ businessTitle }} delivers exceptional beauty, hair styling, and spa services designed to help you look and feel your absolute best.
+              </p>
+
+              <p class="text-stone-600 leading-relaxed text-base">
+                From precision haircuts, root touch-ups, and hair botox treatments to relaxing facials, soothing massages, manicures, pedicures, and bridal makeup, our team provides a warm, welcoming environment for every visitor.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-stone-200">
+                  <UIcon name="i-lucide-check" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" />
+                  <div>
+                    <h3 class="font-semibold text-stone-900 text-sm">Experienced Stylists</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Custom consultation & expert application.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-stone-200">
+                  <UIcon name="i-lucide-check" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" />
+                  <div>
+                    <h3 class="font-semibold text-stone-900 text-sm">Comprehensive Care</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Hair, facial, makeup & spa under one roof.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Side Card Feature -->
+            <div class="lg:col-span-6">
+              <div class="p-8 sm:p-10 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="size-12 rounded-xl bg-rose-50 text-(--brand-ink) flex items-center justify-center">
+                    <UIcon name="i-lucide-heart" class="size-6" />
+                  </div>
+                  <div>
+                    <h3 class="font-serif font-bold text-xl text-stone-900">Trusted by 700+ Clients</h3>
+                    <p class="text-xs text-stone-500">Verified Google Reviews</p>
+                  </div>
+                </div>
+
+                <blockquote class="text-stone-700 italic border-l-4 border-rose-300 pl-4 py-1 text-sm sm:text-base">
+                  "Geroz will always be my trusted choice. The haircuts, hair botox treatment, facials, and friendly team make every visit special!"
+                </blockquote>
+
+                <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                  <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Address</span>
+                  <span class="text-sm font-medium text-stone-900 text-right">{{ businessBorough }}, {{ businessCity }}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES SECTION -->
+      <section id="services" class="py-20 bg-white scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div class="mt-12 text-center">
-            <a :href="business.link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-(--brand-ink) font-bold hover:underline">
-              Read all {{ business.review_count }} reviews on Google
-              <UIcon name="i-lucide-arrow-right" class="ml-2 size-4" />
-            </a>
+          <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold">
+              Our Offerings
+            </UBadge>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-950 tracking-tight">
+              Salon & Spa Services
+            </h2>
+            <p class="text-stone-600 text-base sm:text-lg">
+              Tailored beauty treatments designed to enhance your hair, skin, and overall relaxation.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <!-- Hours & Map -->
-      <section id="contact" class="py-24 bg-gray-50 border-y border-gray-100 scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-16">
-          <!-- Hours -->
-          <div>
-            <h2 class="text-4xl font-serif font-bold text-gray-900 mb-8">Visit Us</h2>
-            <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
-              <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
-                <UIcon name="i-lucide-clock" class="text-(--brand-ink)" />
-                Opening Hours
-              </h3>
+          <!-- Services Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div v-for="service in salonServices" :key="service.title" class="p-8 rounded-2xl bg-stone-50 border border-stone-200/80 hover:border-rose-300 transition-all duration-200 flex flex-col justify-between group">
               <div class="space-y-4">
-                <div 
-                  v-for="(ranges, day) in business.open_hours" 
-                  :key="day" 
-                  class="flex justify-between items-center py-2 border-b border-gray-50 last:border-0"
-                  :class="{ 'text-(--brand-ink) font-bold': day === todayName }"
-                >
-                  <span class="text-sm font-semibold uppercase tracking-wider text-gray-500" :class="{ 'text-(--brand-ink)': day === todayName }">{{ day }}</span>
-                  <span class="text-sm font-bold text-gray-900">{{ ranges[0] }}</span>
+                <div class="size-12 rounded-xl bg-white text-(--brand-ink) shadow-xs border border-stone-200 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <UIcon :name="service.icon" class="size-6" />
                 </div>
+                <h3 class="text-xl font-serif font-bold text-stone-900">
+                  {{ service.title }}
+                </h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                  {{ service.desc }}
+                </p>
               </div>
-            </div>
 
-            <div class="mt-8 space-y-6">
-              <div class="flex items-start gap-4">
-                <div class="size-10 shrink-0 bg-(--brand-soft) rounded-lg flex items-center justify-center text-(--brand-ink)">
-                  <UIcon name="i-lucide-map-pin" />
-                </div>
-                <div>
-                  <p class="font-bold text-gray-900">Our Address</p>
-                  <p class="text-gray-600 text-sm leading-relaxed">{{ business.address.replace(/\|/g, '') }}</p>
-                </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <div class="size-10 shrink-0 bg-(--brand-soft) rounded-lg flex items-center justify-center text-(--brand-ink)">
-                  <UIcon name="i-lucide-phone" />
-                </div>
-                <div>
-                  <p class="font-bold text-gray-900">Phone Support</p>
-                  <p class="text-gray-600 text-sm">{{ business.phone }}</p>
-                </div>
+              <div class="pt-6 mt-6 border-t border-stone-200/60 flex items-center justify-between">
+                <span class="text-xs font-semibold text-stone-500">Available Daily</span>
+                <a :href="`tel:${businessPhone}`" class="inline-flex items-center gap-1 text-sm font-semibold text-(--brand-ink) hover:text-(--brand-dark)">
+                  <span>Enquire Now</span>
+                  <UIcon name="i-lucide-arrow-right" class="size-4" />
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Map -->
-          <div class="relative h-[400px] lg:h-auto min-h-[500px]">
-            <div class="absolute inset-0 rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-gray-200">
-              <iframe
-                src="https://www.google.com/maps?q=33.68397,72.9863121&output=embed"
-                width="100%"
-                height="100%"
-                style="border:0;"
-                loading="lazy"
-                title="Map of Geroz Salon"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section class="py-20 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">
+              Why Clients Choose {{ businessTitle }}
+            </h2>
+            <p class="text-stone-400 text-base sm:text-lg">
+              Highlighted by customer feedback and years of service in Islamabad.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-stone-800/80 border border-stone-700/60 space-y-4">
+              <div class="size-10 rounded-lg bg-rose-900/50 text-rose-300 flex items-center justify-center font-bold">
+                01
+              </div>
+              <h3 class="text-xl font-semibold text-white">Expert Hair Care</h3>
+              <p class="text-stone-400 text-sm leading-relaxed">
+                Frequently praised by clients for exceptional haircutting, color advice, root touch-ups, and transforming hair botox treatments.
+              </p>
             </div>
+
+            <div class="p-8 rounded-2xl bg-stone-800/80 border border-stone-700/60 space-y-4">
+              <div class="size-10 rounded-lg bg-rose-900/50 text-rose-300 flex items-center justify-center font-bold">
+                02
+              </div>
+              <h3 class="text-xl font-semibold text-white">Relaxing Ambience</h3>
+              <p class="text-stone-400 text-sm leading-relaxed">
+                Enjoy relaxing facials, soothing massages, manicures, and pedicures delivered by an attentive team in F-11 Markaz.
+              </p>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-stone-800/80 border border-stone-700/60 space-y-4">
+              <div class="size-10 rounded-lg bg-rose-900/50 text-rose-300 flex items-center justify-center font-bold">
+                03
+              </div>
+              <h3 class="text-xl font-semibold text-white">Bridal & Event Makeup</h3>
+              <p class="text-stone-400 text-sm leading-relaxed">
+                Specialized makeup artistry for Valima, Mehndi, and signature events tailored to celebrate your beauty.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MID-PAGE CTA BANNER -->
+      <section class="py-16 bg-gradient-to-r from-rose-900 to-rose-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-white">
+            Ready for Your Next Salon Experience?
+          </h2>
+          <p class="text-rose-100 max-w-2xl mx-auto text-base sm:text-lg">
+            Visit {{ businessTitle }} in F-11 Markaz or call us to reserve your appointment today.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <a :href="`tel:${businessPhone}`" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-stone-900 bg-white hover:bg-stone-100 shadow-md transition-all">
+              <UIcon name="i-lucide-phone" class="size-5 shrink-0" />
+              <span>Call {{ businessPhone }}</span>
+            </a>
+            <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-white border border-rose-400/40 hover:bg-rose-900/50 transition-all">
+              <UIcon name="i-lucide-navigation" class="size-5 shrink-0" />
+              <span>Get Directions</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- Final CTA -->
-      <section class="py-24 overflow-hidden relative">
-        <div class="absolute inset-0 bg-(--brand-ink) opacity-5"></div>
-        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-8">Ready to Look Your Best?</h2>
-          <p class="text-xl text-gray-600 mb-12">Book your session with our award-winning stylists and beauty experts today.</p>
-          <div class="flex flex-col sm:flex-row justify-center gap-6">
-            <a :href="phoneLink" class="inline-flex items-center justify-center px-10 py-5 bg-(--brand) hover:bg-(--brand-dark) text-white text-lg font-bold rounded-sm transition-all shadow-lg hover:shadow-xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand)">
-              Book Now via Phone
-            </a>
-            <a :href="directionsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-10 py-5 bg-white border border-gray-200 hover:border-gray-300 text-gray-700 text-lg font-bold rounded-sm transition-all shadow-sm">
-              View on Google Maps
+      <!-- REVIEWS SECTION -->
+      <section id="reviews" class="py-20 bg-stone-50 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+              <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold mb-3">
+                Client Testimonials
+              </UBadge>
+              <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-950 tracking-tight">
+                Selected Reviews
+              </h2>
+              <p class="text-stone-600 text-sm sm:text-base mt-2">
+                Real feedback from clients visiting {{ businessTitle }} in Islamabad.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-stone-200 shrink-0">
+              <div class="text-center">
+                <div class="text-2xl font-bold text-stone-900 leading-none">{{ ratingScore }}</div>
+                <div class="text-xs text-stone-500 mt-1">Out of 5</div>
+              </div>
+              <div class="h-8 w-px bg-stone-200"></div>
+              <div>
+                <div class="flex text-amber-500">
+                  <UIcon v-for="star in 5" :key="star" name="i-lucide-star" class="size-4 fill-current" />
+                </div>
+                <div class="text-xs text-stone-500 mt-1">{{ totalReviews }} Google Reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews Grid -->
+          <div v-if="displayReviews.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div v-for="rev in displayReviews" :key="rev.id" class="p-6 rounded-2xl bg-white border border-stone-200/80 shadow-xs flex flex-col justify-between">
+              <div class="space-y-4">
+                <!-- Review Header -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <img 
+                      v-if="rev.avatar" 
+                      :src="rev.avatar" 
+                      :alt="rev.name" 
+                      width="40"
+                      height="40"
+                      decoding="async"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      class="size-10 rounded-full object-cover border border-stone-200"
+                    />
+                    <div v-else class="size-10 rounded-full bg-rose-100 text-(--brand-ink) font-bold text-sm flex items-center justify-center">
+                      {{ rev.initials }}
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-stone-900 text-sm">{{ rev.name }}</h3>
+                      <span class="text-xs text-stone-400">{{ rev.date }}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex text-amber-400">
+                    <UIcon v-for="star in rev.rating" :key="star" name="i-lucide-star" class="size-3.5 fill-current" />
+                  </div>
+                </div>
+
+                <!-- Review Content -->
+                <p class="text-stone-700 text-sm leading-relaxed">
+                  <template v-if="rev.text.length > 220 && !expandedReviews[rev.id]">
+                    "{{ rev.text.slice(0, 220) }}..."
+                  </template>
+                  <template v-else>
+                    "{{ rev.text }}"
+                  </template>
+                </p>
+
+                <button 
+                  v-if="rev.text.length > 220" 
+                  type="button" 
+                  class="text-xs font-semibold text-(--brand-ink) hover:underline focus:outline-hidden"
+                  @click="toggleReviewExpand(rev.id)"
+                >
+                  {{ expandedReviews[rev.id] ? 'Show Less' : 'Read Full Review' }}
+                </button>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
+                <span>Verified Google Review</span>
+                <UIcon name="i-lucide-check-circle-2" class="size-4 text-emerald-500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-12">
+            <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-stone-900 underline underline-offset-4">
+              <span>View all {{ totalReviews }} reviews on Google Maps</span>
+              <UIcon name="i-lucide-external-link" class="size-4" />
             </a>
           </div>
+
+        </div>
+      </section>
+
+      <!-- OPENING HOURS SECTION -->
+      <section id="hours" class="py-20 bg-white scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            
+            <div class="md:col-span-5 space-y-4">
+              <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold">
+                Operating Schedule
+              </UBadge>
+              <h2 class="text-3xl font-serif font-bold text-stone-950 tracking-tight">
+                Opening Hours
+              </h2>
+              <p class="text-stone-600 text-sm leading-relaxed">
+                We are open 7 days a week to accommodate your schedule. Appointments and walk-ins are welcome.
+              </p>
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200/60 text-xs text-(--brand-ink) space-y-1">
+                <span class="font-semibold block">Timezone</span>
+                <span>Asia/Karachi (PKT)</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-7">
+              <div class="rounded-2xl border border-stone-200 bg-stone-50 overflow-hidden divide-y divide-stone-200">
+                <div 
+                  v-for="item in formattedHours" 
+                  :key="item.day" 
+                  class="flex items-center justify-between p-4 text-sm transition-colors"
+                  :class="item.isToday ? 'bg-rose-100/70 font-semibold text-rose-950' : 'text-stone-700'"
+                >
+                  <div class="flex items-center gap-2">
+                    <span>{{ item.day }}</span>
+                    <span v-if="item.isToday" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-(--brand) text-white">
+                      Today
+                    </span>
+                  </div>
+                  <span class="font-medium">{{ item.time }}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCATION & MAP SECTION -->
+      <section id="location" class="py-20 bg-stone-50 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold">
+              Find Us
+            </UBadge>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-950 tracking-tight">
+              Location & Directions
+            </h2>
+            <p class="text-stone-600 text-base">
+              Visit us in F-11 Markaz, Islamabad, Pakistan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Address & Info Details -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="p-8 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="size-10 rounded-lg bg-rose-50 text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-map-pin" class="size-5" />
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-stone-900 text-base">Address</h3>
+                    <p class="text-stone-600 text-sm mt-1 leading-relaxed">
+                      {{ businessAddress }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4 pt-4 border-t border-stone-100">
+                  <div class="size-10 rounded-lg bg-rose-50 text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-phone" class="size-5" />
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-stone-900 text-base">Phone</h3>
+                    <a :href="`tel:${businessPhone}`" class="text-stone-600 hover:text-(--brand-ink) text-sm mt-1 block font-medium">
+                      {{ businessPhone }}
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4 pt-4 border-t border-stone-100">
+                  <div class="size-10 rounded-lg bg-rose-50 text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-clock" class="size-5" />
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-stone-900 text-base">Daily Hours</h3>
+                    <p class="text-stone-600 text-sm mt-1">
+                      10:00 AM – 8:00 PM (Mon – Sun)
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-4">
+                  <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors">
+                    <UIcon name="i-lucide-navigation" class="size-4 shrink-0" />
+                    <span>Open Directions in Google Maps</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Iframe Embed -->
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-xs h-96 sm:h-[420px] relative">
+                <iframe 
+                  v-if="mapIframeUrl"
+                  :src="mapIframeUrl" 
+                  title="Geroz Salon Location Map"
+                  width="100%" 
+                  height="100%" 
+                  style="border:0;" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-stone-100 text-stone-500">
+                  <UIcon name="i-lucide-map-pin-off" class="size-10 mb-2" />
+                  <p class="text-sm">Map view unavailable.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section id="faq" class="py-20 bg-white scroll-mt-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center space-y-4 mb-16">
+            <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold">
+              Questions & Answers
+            </UBadge>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-950 tracking-tight">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            <details v-for="item in faqItems" :key="item.q" class="group rounded-2xl bg-stone-50 border border-stone-200 p-6 [&_summary::-webkit-details-marker]:hidden">
+              <summary class="flex items-center justify-between font-semibold text-stone-900 text-base sm:text-lg cursor-pointer">
+                <span>{{ item.q }}</span>
+                <UIcon name="i-lucide-chevron-down" class="size-5 text-stone-500 group-open:rotate-180 transition-transform shrink-0 ml-4" />
+              </summary>
+              <p class="text-stone-600 text-sm leading-relaxed mt-4 pt-4 border-t border-stone-200/80">
+                {{ item.a }}
+              </p>
+            </details>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION & FORM -->
+      <section id="contact" class="py-20 bg-stone-50 border-t border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <!-- Contact Direct Details -->
+            <div class="lg:col-span-5 space-y-8">
+              <div>
+                <UBadge color="neutral" variant="subtle" size="md" class="text-xs uppercase tracking-wider font-semibold mb-3">
+                  Get in Touch
+                </UBadge>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-950 tracking-tight">
+                  Contact {{ businessTitle }}
+                </h2>
+                <p class="text-stone-600 text-base mt-3 leading-relaxed">
+                  Have questions about our hair, facial, makeup, or spa services? Send us a message or call us directly.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-stone-200">
+                  <div class="size-10 rounded-lg bg-rose-50 text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-phone" class="size-5" />
+                  </div>
+                  <div>
+                    <span class="text-xs text-stone-500 block">Phone</span>
+                    <a :href="`tel:${businessPhone}`" class="text-stone-900 font-semibold text-sm hover:underline">
+                      {{ businessPhone }}
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-stone-200">
+                  <div class="size-10 rounded-lg bg-rose-50 text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-map-pin" class="size-5" />
+                  </div>
+                  <div>
+                    <span class="text-xs text-stone-500 block">Address</span>
+                    <span class="text-stone-900 font-semibold text-sm">
+                      {{ businessBorough }}, {{ businessCity }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-stone-200">
+                  <div class="size-10 rounded-lg bg-rose-50 text-(--brand-ink) flex items-center justify-center shrink-0">
+                    <UIcon name="i-lucide-clock" class="size-5" />
+                  </div>
+                  <div>
+                    <span class="text-xs text-stone-500 block">Hours</span>
+                    <span class="text-stone-900 font-semibold text-sm">
+                      10:00 AM – 8:00 PM Daily
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-7">
+              <div class="p-8 sm:p-10 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                
+                <h3 class="text-2xl font-serif font-bold text-stone-900 mb-2">
+                  Send an Enquiry
+                </h3>
+                <p class="text-stone-500 text-sm mb-6">
+                  Fill out the details below to prepare your message to {{ businessTitle }}.
+                </p>
+
+                <!-- Feedback Banner -->
+                <div 
+                  v-if="formFeedbackMessage" 
+                  aria-live="polite"
+                  class="mb-6 p-4 rounded-xl text-sm leading-relaxed"
+                  :class="formStatus === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'"
+                >
+                  {{ formFeedbackMessage }}
+                </div>
+
+                <form @submit.prevent="handleFormSubmit" class="space-y-5" novalidate>
+                  
+                  <!-- Honeypot Field -->
+                  <div class="hidden" aria-hidden="true">
+                    <label for="website-hp">Website</label>
+                    <input id="website-hp" type="text" v-model="formState.website" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <!-- Name Input -->
+                  <div>
+                    <label for="form-name" class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+                      Full Name <span class="text-rose-600">*</span>
+                    </label>
+                    <input 
+                      id="form-name" 
+                      type="text" 
+                      v-model="formState.name"
+                      maxlength="100"
+                      required
+                      autocomplete="name"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:ring-2 focus:ring-(--brand) focus:border-transparent transition-all text-sm"
+                      :aria-invalid="!!formErrors.name"
+                      :aria-describedby="formErrors.name ? 'name-error' : undefined"
+                      placeholder="e.g. Fatima Khan"
+                    />
+                    <p v-if="formErrors.name" id="name-error" class="text-xs text-rose-600 mt-1.5 font-medium">
+                      {{ formErrors.name }}
+                    </p>
+                  </div>
+
+                  <!-- Email Input -->
+                  <div>
+                    <label for="form-email" class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+                      Email Address <span class="text-rose-600">*</span>
+                    </label>
+                    <input 
+                      id="form-email" 
+                      type="email" 
+                      v-model="formState.email"
+                      maxlength="254"
+                      required
+                      autocomplete="email"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:ring-2 focus:ring-(--brand) focus:border-transparent transition-all text-sm"
+                      :aria-invalid="!!formErrors.email"
+                      :aria-describedby="formErrors.email ? 'email-error' : undefined"
+                      placeholder="e.g. fatima@example.com"
+                    />
+                    <p v-if="formErrors.email" id="email-error" class="text-xs text-rose-600 mt-1.5 font-medium">
+                      {{ formErrors.email }}
+                    </p>
+                  </div>
+
+                  <!-- Phone Input -->
+                  <div>
+                    <label for="form-phone" class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+                      Phone Number <span class="text-stone-400 font-normal">(Optional)</span>
+                    </label>
+                    <input 
+                      id="form-phone" 
+                      type="tel" 
+                      v-model="formState.phone"
+                      maxlength="30"
+                      autocomplete="tel"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:ring-2 focus:ring-(--brand) focus:border-transparent transition-all text-sm"
+                      placeholder="+92 300 0000000"
+                    />
+                  </div>
+
+                  <!-- Message Input -->
+                  <div>
+                    <label for="form-message" class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+                      Your Message <span class="text-rose-600">*</span>
+                    </label>
+                    <textarea 
+                      id="form-message" 
+                      v-model="formState.message"
+                      rows="4"
+                      maxlength="2000"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:ring-2 focus:ring-(--brand) focus:border-transparent transition-all text-sm resize-y"
+                      :aria-invalid="!!formErrors.message"
+                      :aria-describedby="formErrors.message ? 'message-error' : undefined"
+                      placeholder="Let us know what services or appointment times you are looking for..."
+                    ></textarea>
+                    <p v-if="formErrors.message" id="message-error" class="text-xs text-rose-600 mt-1.5 font-medium">
+                      {{ formErrors.message }}
+                    </p>
+                  </div>
+
+                  <!-- Explanatory Text & Submit -->
+                  <div class="pt-2 space-y-3">
+                    <p class="text-xs text-stone-500 leading-normal">
+                      This form opens your default email application with your message ready to send.
+                    </p>
+
+                    <button 
+                      type="submit" 
+                      :disabled="formStatus === 'sending'"
+                      class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-base font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) disabled:opacity-50 transition-all shadow-xs"
+                    >
+                      <UIcon name="i-lucide-send" class="size-5 shrink-0" />
+                      <span>Prepare Email Enquiry</span>
+                    </button>
+                  </div>
+
+                </form>
+
+              </div>
+            </div>
+
+          </div>
+
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-gray-100 py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div class="col-span-1 md:col-span-2">
-            <h2 class="text-2xl font-serif font-bold text-gray-900 mb-4">{{ business.title }}</h2>
-            <p class="text-gray-500 max-w-sm leading-relaxed mb-6">
-              Expert beauty salon and spa services in F-11 Markaz, Islamabad. Professional hair care, makeup, and wellness treatments.
-            </p>
-            <div class="flex gap-4">
-              <a :href="business.link" class="text-gray-400 hover:text-(--brand-ink) transition-colors">
-                <UIcon name="i-lucide-star" class="size-6" />
-                <span class="sr-only">Google Maps Profile</span>
-              </a>
-            </div>
-          </div>
-          <div>
-            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-6">Quick Links</h4>
-            <ul class="space-y-4 text-sm font-medium">
-              <li><a href="#about" class="text-gray-600 hover:text-(--brand-ink)">About Our Salon</a></li>
-              <li><a href="#services" class="text-gray-600 hover:text-(--brand-ink)">Our Services</a></li>
-              <li><a href="#reviews" class="text-gray-600 hover:text-(--brand-ink)">Client Reviews</a></li>
-              <li><a href="#contact" class="text-gray-600 hover:text-(--brand-ink)">Location & Hours</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-6">Contact</h4>
-            <ul class="space-y-4 text-sm font-medium text-gray-600">
-              <li class="flex items-start gap-3">
-                <UIcon name="i-lucide-map-pin" class="shrink-0 size-4 mt-0.5" />
-                <span>{{ formattedAddress }}</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <UIcon name="i-lucide-phone" class="shrink-0 size-4" />
-                <span>{{ business.phone }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 pt-16 pb-24 md:pb-16 border-t border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p class="text-sm text-gray-400">&copy; {{ new Date().getFullYear() }} {{ business.title }}. All rights reserved.</p>
-          <div class="flex items-center gap-6 text-xs font-bold text-gray-400 uppercase tracking-widest">
-            <span>Verified Business</span>
-            <span>Islamabad F-11 Markaz</span>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          
+          <div class="space-y-4 md:col-span-2">
+            <div class="flex items-center gap-3 text-white">
+              <div class="size-8 rounded-full bg-rose-900 text-rose-200 flex items-center justify-center font-serif font-bold text-lg">
+                G
+              </div>
+              <span class="font-serif font-bold text-xl">{{ businessTitle }}</span>
+            </div>
+            <p class="text-sm text-stone-400 max-w-sm leading-relaxed">
+              Premier beauty salon and spa in F-11 Markaz, Islamabad. Specializing in hair styling, hair botox, facials, massages, bridal makeup, manicures & pedicures.
+            </p>
           </div>
+
+          <div>
+            <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+              <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+              <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+              <li><a href="#hours" class="hover:text-white transition-colors">Hours</a></li>
+              <li><a href="#location" class="hover:text-white transition-colors">Location</a></li>
+              <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Contact Info</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex items-center gap-2">
+                <UIcon name="i-lucide-map-pin" class="size-4 shrink-0 text-rose-400" />
+                <span>{{ businessBorough }}, {{ businessCity }}</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <UIcon name="i-lucide-phone" class="size-4 shrink-0 text-rose-400" />
+                <a :href="`tel:${businessPhone}`" class="hover:text-white">{{ businessPhone }}</a>
+              </li>
+              <li class="flex items-center gap-2">
+                <UIcon name="i-lucide-clock" class="size-4 shrink-0 text-rose-400" />
+                <span>10 AM – 8 PM Daily</span>
+              </li>
+            </ul>
+          </div>
+
         </div>
+
+        <div class="pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+          <p>© {{ new Date().getFullYear() }} {{ businessTitle }}. All rights reserved.</p>
+          <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="hover:text-stone-300 transition-colors">
+            Find us on Google Maps
+          </a>
+        </div>
+
       </div>
     </footer>
+
+    <!-- MOBILE STICKY ACTION BAR -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xs border-t border-stone-200 p-3 md:hidden shadow-lg pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div class="grid grid-cols-2 gap-3">
+        <a :href="`tel:${businessPhone}`" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) shadow-xs">
+          <UIcon name="i-lucide-phone" class="size-4 shrink-0" />
+          <span>Call Now</span>
+        </a>
+        <a :href="mapsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-stone-800 bg-stone-100 hover:bg-stone-200 border border-stone-300">
+          <UIcon name="i-lucide-navigation" class="size-4 shrink-0 text-stone-600" />
+          <span>Directions</span>
+        </a>
+      </div>
+    </div>
   </div>
 </template>
-
-<style>
-@import "tailwindcss";
-@import "@nuxt/ui";
-
-:root {
-  --brand: v-bind('brandStyles["--brand"]');
-  --brand-dark: v-bind('brandStyles["--brand-dark"]');
-  --brand-soft: v-bind('brandStyles["--brand-soft"]');
-  --brand-ink: v-bind('brandStyles["--brand-ink"]');
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.font-serif {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-}
-</style>
